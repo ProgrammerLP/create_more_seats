@@ -1,3 +1,8 @@
+# 1.2.1
+## Fixes
+- chairs placed in water are now waterlogged instead of replacing the water
+- dyeing a chair that is held up by a nearby wall no longer makes its leg reappear
+
 # 1.2.0
 ## Fixes
 - the chair models and hitboxes are no longer rebuilt on every collision check and every frame, which costs server tick time and FPS in rooms with many chairs

@@ -3,21 +3,6 @@
 `release.bat` baut alle drei JARs (NeoForge 1.21.1, Forge und Fabric 1.20.1) und lädt sie direkt von deinem PC
 hoch. GitHub wird dafür nicht gebraucht.
 
-## Einmalig: Projekt-IDs eintragen
-
-In der `gradle.properties` **beider** Projekte stehen noch Platzhalter:
-
-```properties
-modrinth_id = TODO_MODRINTH_ID
-curseforge_id = TODO_CURSEFORGE_ID
-```
-
-- **Modrinth:** Die ID steht auf der Projektseite unter *Settings → General* ("Project ID"), z. B. `F3jVbfPf`.
-- **CurseForge:** Die Zahl rechts auf der Projektseite unter "Project ID", z. B. `1648543`.
-
-Beide Projekte müssen dieselben IDs haben, denn 1.20.1 und 1.21.1 liegen auf denselben Projektseiten.
-Solange die Platzhalter drinstehen, bricht schon der Test ab.
-
 ## Einmalig: Tokens eintragen
 
 1. **Modrinth:** Auf <https://modrinth.com/settings/pats> einen Token mit den Rechten *Create versions* und
