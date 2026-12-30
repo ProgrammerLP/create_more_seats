@@ -19,18 +19,22 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public abstract class ModernSeatBlockBase extends DirectionalSeatBlock implements ProperWaterloggedBlock {
+    // true means "a nearby wall supports the seat", which drops the centre leg from model and shape.
+    public static final BooleanProperty SUPPORT = BooleanProperty.create("support");
+
     protected final DyeColor color;
 
     public ModernSeatBlockBase(Properties properties, DyeColor color) {
         super(properties, color);
         this.color = color;
-        registerDefaultState(defaultBlockState().setValue(WATERLOGGED, false));
+        registerDefaultState(defaultBlockState().setValue(WATERLOGGED, false).setValue(SUPPORT, false));
     }
 
     @Override
@@ -46,6 +50,9 @@ public abstract class ModernSeatBlockBase extends DirectionalSeatBlock implement
                     newState = newState.setValue(FACING, state.getValue(FACING));
                 if (state.hasProperty(WATERLOGGED))
                     newState = newState.setValue(WATERLOGGED, state.getValue(WATERLOGGED));
+                // Carry SUPPORT over, otherwise a wall-mounted seat grows its leg back when dyed
+                if (state.hasProperty(SUPPORT))
+                    newState = newState.setValue(SUPPORT, state.getValue(SUPPORT));
                 world.setBlockAndUpdate(pos, newState);
                 if (!player.isCreative())
                     heldItem.shrink(1);
@@ -59,6 +66,7 @@ public abstract class ModernSeatBlockBase extends DirectionalSeatBlock implement
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
+        builder.add(SUPPORT);
     }
 
     public abstract VoxelShape shape();

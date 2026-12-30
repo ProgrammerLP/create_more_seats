@@ -9,15 +9,12 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.Map;
 
 public class FloorModernSeatBlock extends ModernSeatBlockBase {
-    public static final BooleanProperty SUPPORT = BooleanProperty.create("support");
     // Avoids allocating an iterator on every support scan, which runs on placement and on every scheduled tick.
     private static final Direction[] HORIZONTAL_DIRECTIONS = { Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST };
     private static final VoxelShape SHAPE = Shapes.or(Block.box(0, 3, 0, 16, 8, 16), Block.box(0,8,9,16,16,16), Block.box(6,0,6,10,3,10));
@@ -39,13 +36,6 @@ public class FloorModernSeatBlock extends ModernSeatBlockBase {
 
     public FloorModernSeatBlock(Properties properties, DyeColor color) {
         super(properties, color);
-        registerDefaultState(defaultBlockState().setValue(SUPPORT, false));
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        super.createBlockStateDefinition(builder);
-        builder.add(SUPPORT);
     }
 
     @Override
