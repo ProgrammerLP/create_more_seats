@@ -26,7 +26,10 @@ public class DirectionalSeatBlock extends SeatBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        // super (SeatBlock) applies ProperWaterloggedBlock.withWater, so placing the seat in water
+        // keeps the water instead of replacing it. Do not bypass it.
+        BlockState state = super.getStateForPlacement(context);
+        return state == null ? null : state.setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
     @Override
